@@ -8,11 +8,11 @@ The hands-on companion to the article by Shelby Temple: the whole post as a Jupy
 
 ## What you'll learn
 
-- Generate a synthetic lead dataset that includes the true effect of a call, so every uplift model can be checked against the answer key
-- Find out why the naive called-vs-uncalled gap overstates what the call did, and spot post-call columns that leak into your features
-- Build a two-model (T-learner) uplift model and a doubly robust learner using plain scikit-learn
-- Use an uplift curve to compare an uplift model with a plain response model and see where the response model calls the sleeping dogs
-- Refit the same idea on licenses to estimate uplift in deal size, not just yes/no
+- Split a naive called-vs-uncalled gap into the call's real effect (ATT) and selection bias
+- Spot post-treatment leakage before it fools you with a too-good AUC
+- Build a two-model uplift model and a doubly robust learner with plain scikit-learn
+- Grade uplift scores against an answer key and compare them to a response model at a fixed call budget
+- Stress-test when a plain response model is good enough and when uplift earns its keep
 
 ## Run it
 

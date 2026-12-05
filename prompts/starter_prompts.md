@@ -2,34 +2,42 @@
 
 Prompts from *Your Best Leads Might Be the Worst Ones to Call*, ready to adapt. Replace the [BRACKETED] parts with your own details.
 
-## Map my columns to Y, T, X and W
+## Leakage audit for my feature list
 
-_Use it when you open a fresh notebook on your own data and aren't sure which column goes where._
+_Before you train anything, to catch post-treatment columns like meeting minutes sneaking into X._
 
 ```text
-I'm building an uplift model in Python. My treatment is [THE ACTION, e.g. an outbound sales call] and my outcome is [THE OUTCOME, e.g. subscribed yes/no]. Here are my columns and when each one gets recorded: [PASTE COLUMN NAMES + A SHORT NOTE ON WHEN EACH IS KNOWN]. Sort every column into Y (outcome), T (treatment), X (features I want the effect to vary by), W (confounders I only want to control for), or DROP. Flag anything recorded after the treatment as post-treatment leakage and explain in one sentence why it has to stay out.
+I am building an uplift model. The treatment is [TREATMENT, e.g. an outbound sales call] and the outcome is [OUTCOME, e.g. subscribed within 30 days]. The treatment decision is made at [WHEN THE DECISION HAPPENS]. Here are my columns with a one-line description of each:
+
+[PASTE COLUMN LIST]
+
+For every column, tell me whether it is known before the treatment decision, only after it, or unclear. Flag anything that could leak the outcome or the treatment, explain why in one sentence, and list the questions I should ask the data owner about the unclear ones.
 ```
 
-## Leakage check before I celebrate
+## Check the causal assumptions with my stakeholders
 
-_Use it when your model's AUC suddenly looks too good to be true._
+_When you only have observational data and need to find out how the treatment list really gets built._
 
 ```text
-My [MODEL TYPE] predicting [OUTCOME] just jumped to an AUC of [NUMBER]. My features are: [FEATURE LIST]. The model will score [WHAT GETS SCORED, e.g. Monday's new lead list] at [WHEN, e.g. before anyone is contacted]. Go through each feature and tell me whether it would actually be available at scoring time. Rank the most likely leaks first and suggest one quick test that would confirm each one.
+I am estimating the effect of [TREATMENT] on [OUTCOME] using historical data from [SYSTEM, e.g. our CRM], not a randomized test. Treatment was assigned by [WHO DECIDES, e.g. sales agents picking from a lead list]. Write 8-10 plain-English questions I can ask [STAKEHOLDERS, e.g. sales managers] in a 30-minute meeting to check four assumptions: conditional exchangeability, positivity, consistency and noninterference. Map each question to the assumption it tests, avoid jargon in the questions themselves, and tell me what answer would be a red flag.
 ```
 
-## Explain uplift results to sales leaders
+## Design a randomized holdout for next month
 
-_Use it when you need to turn an uplift ranking into a short call/don't-call story for a non-technical room._
+_When you want to check prospectively whether the uplift your model promised actually shows up._
 
 ```text
-Write a five-sentence summary for [AUDIENCE, e.g. regional sales managers] explaining the results of an uplift model on [YOUR LEAD LIST]. The naive called-vs-uncalled gap was [NAIVE GAP] points. The model estimates the call's true effect at about [ESTIMATE] points. The biggest persuadable segment is [SEGMENT], and calling [SLEEPING DOG SEGMENT] appears to lower conversion. Use plain language, no jargon like CATE or propensity, and end with one concrete action for next week.
+My uplift model ranks [NUMBER] [UNITS, e.g. leads] per month and we act on the top [PERCENT]%. The baseline conversion rate is about [BASE RATE]% and the model predicts an average uplift of about [PREDICTED UPLIFT] percentage points in the top group. Help me design a randomized holdout: how many top-ranked [UNITS] to leave untreated, how long to run it, how to randomize so [TEAM] cannot cherry-pick, and how to compare the result to the model's prediction. Show the sample-size math and keep the business cost of the holdout in view.
 ```
 
-## Design a holdout to check the model
+## Explain uplift segments to a VP
 
-_Use it when you have an uplift model on observational data and want a small experiment to prove it out._
+_When you need to turn a segment table into a call/don't-call plan without overselling one lead's score._
 
 ```text
-I built an uplift model on observational data where [WHO DECIDES, e.g. agents] chose who got [TREATMENT]. I want a small randomized holdout to check it without hurting [BUSINESS METRIC] too much. My weekly volume is [NUMBER] leads, and the baseline conversion rate is about [RATE]. Propose a holdout design (what share to hold out, for how long, and which segments to stratify by), the metric to compare, and a rough sample-size check. List the assumptions I should confirm with [STAKEHOLDER] first.
+Here is a table of estimated average uplift by segment, with 95% intervals and the number of treated [UNITS] behind each estimate:
+
+[PASTE TABLE]
+
+Write a short plain-English summary for [AUDIENCE, e.g. our VP of Sales]: which segments to prioritize, which to leave alone because treatment may hurt, and which are too thin to trust yet. Make it clear these are averages for leads like these, not guarantees about one person, and suggest one next step to validate the plan.
 ```

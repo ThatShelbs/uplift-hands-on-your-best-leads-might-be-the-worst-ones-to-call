@@ -5,12 +5,13 @@ from pathlib import Path
 Path("data").mkdir(exist_ok=True)
 
 
-# data/leads.csv: One row per synthetic B2B sales lead (20,000 rows) from the article's generator with a fixed seed. It includes pre-call features, whether the lead was called, the outcomes, post-call columns and the true uplift answer key.
+# data/leads.csv: One row per synthetic B2B lead for Ask Leaf, made by the post's generator (seed 42), including the true_uplift answer key and the post-call columns that must stay out of X.
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+# Same generator as the post, same seed, so your numbers match mine
 rng = np.random.default_rng(42)
 n = 20_000
 
@@ -62,4 +63,3 @@ df["meeting_minutes"] = df["attended_meeting"] * np.round(rng.gamma(2, np.where(
 
 Path("data").mkdir(exist_ok=True)
 df.to_csv("data/leads.csv", index=False)
-print(df.shape)

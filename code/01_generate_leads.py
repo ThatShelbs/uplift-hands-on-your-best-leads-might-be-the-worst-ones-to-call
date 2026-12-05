@@ -1,9 +1,6 @@
-# Generate the synthetic lead list, from "Your Best Leads Might Be the Worst Ones to Call"
+# Generate the synthetic lead data, from "Your Best Leads Might Be the Worst Ones to Call"
 
-"""Build the 20,000-lead synthetic dataset from the article and save it to data/leads.csv.
-
-Run from the repo root:  python code/01_generate_leads.py
-"""
+"""Build the 20,000 synthetic Ask Leaf leads from the post and save them to data/leads.csv."""
 from pathlib import Path
 
 import numpy as np
@@ -60,5 +57,6 @@ df["meeting_minutes"] = df["attended_meeting"] * np.round(rng.gamma(2, np.where(
 
 Path("data").mkdir(exist_ok=True)
 df.to_csv("data/leads.csv", index=False)
+
 print(f"Saved {len(df):,} leads to data/leads.csv")
 print(df.head())

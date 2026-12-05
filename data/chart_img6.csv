@@ -1,0 +1,13 @@
+rank,segment,uplift,called
+1,Contacted us · Manager,18,588
+2,Contacted us · Director,18,431
+3,Contacted us · Individual,5,686
+4,Contacted us · C-suite,5,255
+5,Ebook form · Manager,2,567
+6,Ebook form · Director,2,416
+7,Ebook form · Individual,0.5,662
+8,Ebook form · C-suite,0.5,246
+9,Vendor · Individual,0.5,343
+10,Vendor · Manager,0.5,294
+11,Vendor · Director,0.5,216
+12,Vendor · C-suite,-3,127

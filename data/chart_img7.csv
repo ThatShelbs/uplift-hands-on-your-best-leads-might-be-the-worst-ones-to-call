@@ -1,0 +1,23 @@
+called,gain,ranking
+0,0,Perfect uplift ranking
+10.4,18.7,Perfect uplift ranking
+20,23.5,Perfect uplift ranking
+30,25.5,Perfect uplift ranking
+43.4,28.2,Perfect uplift ranking
+95.5,30.8,Perfect uplift ranking
+100,29.4,Perfect uplift ranking
+0,0,Ranking by chance to subscribe
+10.4,18.7,Ranking by chance to subscribe
+13,20.0,Ranking by chance to subscribe
+20,23.5,Ranking by chance to subscribe
+25.9,23.8,Ranking by chance to subscribe
+30,24.6,Ranking by chance to subscribe
+35.8,25.8,Ranking by chance to subscribe
+40.3,24.4,Ranking by chance to subscribe
+53.8,27.1,Ranking by chance to subscribe
+61.5,27.5,Ranking by chance to subscribe
+77.3,28.3,Ranking by chance to subscribe
+87.8,28.8,Ranking by chance to subscribe
+100,29.4,Ranking by chance to subscribe
+0,0,Random calling
+100,29.4,Random calling
