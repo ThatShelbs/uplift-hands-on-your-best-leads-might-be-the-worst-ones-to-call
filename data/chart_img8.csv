@@ -1,0 +1,9 @@
+segment,model,share
+Persuadables,Propensity model,0.38
+Persuadables,DRLearner uplift,0.52
+Sure things,Propensity model,0.41
+Sure things,DRLearner uplift,0.3
+Lost causes,Propensity model,0.09
+Lost causes,DRLearner uplift,0.15
+Sleeping dogs,Propensity model,0.12
+Sleeping dogs,DRLearner uplift,0.03
